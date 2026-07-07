@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kitchen Stories | UX Research</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="icon" type="image/x-icon" href="../favicon/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="../favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../favicon/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../favicon/apple-touch-icon.png">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- Custom Cursor -->
+    <div class="cursor-dot" id="cursorDot"></div>
+    <div class="cursor-outline" id="cursorOutline"></div>
+
+    <!-- Page Loader -->
+    <div class="page-loader" id="pageLoader">
+        <div class="loader-content">
+            <div class="loader-spinner"></div>
+        </div>
+    </div>
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+
+    <nav class="navbar" id="navbar">
+        <div class="logo"><a href="../index.html">Laia Galvez Bach.</a></div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="../index.html#about" class="nav-link">About</a></li>
+            <li><a href="../index.html#competencies" class="nav-link">Expertise</a></li>
+            <li><a href="../index.html#projects" class="nav-link">Projects</a></li>
+            <li><a href="../index.html#contact" class="nav-link">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="display:none;width:18px;height:18px;">
+                    <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                </svg>
+                <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width:18px;height:18px;">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                </svg>
+            </button>
+            <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <header class="project-hero fade-in">
+        <div class="container">
+            <h1>Kitchen Stories</h1>
+            <p class="subtitle">A UX research study focused on improving recipe organization for casual cooks.</p>
+        </div>
+    </header>
+
+    <section class="section fade-in">
+        <div class="container">
+            <div class="project-grid">
+                <div class="project-content">
+                    <h2>The Problem</h2>
+                    <p>Kitchen Stories started with a simple recipe organization system. As new features were released,
+                        users found it increasingly difficult to organize their recipes efficiently. The primary user
+                        frustration was the inability to organize recipes in a way that supported actual cooking habits.
+                    </p>
+
+                    <h2>Goals</h2>
+                    <p>My team was tasked with investigating this friction. Our specific goals were to gain clear
+                        insights into why users were struggling with organization, and to deliver actionable
+                        recommendations for improving the feature.</p>
+
+                    <h2>Research Process</h2>
+
+                    <h3 style="margin-top: 2rem; margin-bottom: 0.5rem; color: var(--primary-color);">Benchmarking</h3>
+                    <p>We analyzed direct competitors, Tasty and Cookpad. While both apps featured high-quality imagery
+                        and typography, their functionality for organizing, saving, and searching for recipes was poor
+                        and lacked flexibility.</p>
+
+                    <h3 style="margin-top: 2rem; margin-bottom: 0.5rem; color: var(--primary-color);">User Interviews &
+                        Surveys</h3>
+                    <p>We conducted user interviews to understand exactly how people approach cooking apps in their
+                        daily lives. To back up our qualitative findings, we distributed a targeted survey, gathering 66
+                        responses to establish statistically significant quantitative data.</p>
+
+                    <h3 style="margin-top: 2rem; margin-bottom: 0.5rem; color: var(--primary-color);">Tagging Taxonomy &
+                        Affinity Mapping</h3>
+                    <p>We created a tagging taxonomy in Dovetail to analyze the interview and survey data. Through
+                        affinity mapping, we clustered the data to identify the most critical pain points and insights
+                        affecting the user experience.</p>
+
+                    <h3 style="margin-top: 2rem; margin-bottom: 0.5rem; color: var(--primary-color);">Usability Testing
+                    </h3>
+                    <p>To pinpoint exactly where the app's workflow broke down, we built a Figma prototype and ran
+                        unmoderated usability sessions using Maze. This provided direct evidence of user behavior and
+                        informed our final research report on future opportunities for the app.</p>
+                </div>
+                <div class="project-sidebar">
+                    <div class="sidebar-block">
+                        <h3>Tools Used</h3>
+                        <ul class="tech-list">
+                            <li><strong>Figma</strong> Prototyping</li>
+                            <li><strong>Dovetail</strong> Data tagging & analysis</li>
+                            <li><strong>Maze</strong> Unmoderated usability testing</li>
+                            <li><strong>Zoom</strong> User interviews</li>
+                            <li><strong>Google Forms</strong> Quantitative surveys</li>
+                        </ul>
+                    </div>
+                    <div class="sidebar-block">
+                        <h3>Methodology</h3>
+                        <ul class="feature-list">
+                            <li>Research Planning</li>
+                            <li>Competitor Benchmarking</li>
+                            <li>Qualitative Data (Interviews)</li>
+                            <li>Quantitative Data (Surveys)</li>
+                            <li>Tagging Taxonomy</li>
+                            <li>Affinity Mapping</li>
+                            <li>Usability Testing</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <h2 style="margin-top: 5rem; margin-bottom: 2rem;">Process & Documentation</h2>
+            <div class="gallery-grid">
+                <img src="../images/kitchen-stories-screenshot-1.jpg" alt="Kitchen Stories Interface"
+                    class="gallery-img">
+                <img src="../images/kitchen-stories-benchmarking-screenshot-2.jpg"
+                    alt="Competitor Benchmarking Analysis" class="gallery-img">
+                <img src="../images/kitchen-stories-interview-survey-screenshot-3.jpg" alt="User Interview Data"
+                    class="gallery-img">
+                <img src="../images/kitchen-stories-interview-survey-screenshot-4.jpg" alt="Survey Results"
+                    class="gallery-img">
+                <img src="../images/kitchen-stories-taxonomy-affinity-screenshot-5.jpg"
+                    alt="Tagging Taxonomy in Dovetail" class="gallery-img">
+                <img src="../images/kitchen-stories-taxonomy-affinity-screenshot-6.jpg" alt="Affinity Map"
+                    class="gallery-img">
+                <img src="../images/kitchen-stories-usability-testing-screenshot-7.jpg" alt="Usability Testing in Maze"
+                    class="gallery-img">
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content" style="max-width: 1140px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center;">
+            <p>&copy; 2026 Laia Galvez. Built with a focus on human-centric design.</p>
+            <button class="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top" style="background:none;border:none;color:var(--text-secondary);cursor:pointer;display:flex;align-items:center;gap:0.4rem;font-family:var(--font-body);font-size:0.9rem;font-weight:500;">
+                Back to top
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+            </button>
+        </div>
+    </footer>
+
+    <script src="../script.js"></script>
+
+</body>
+
+</html>
+
+
+

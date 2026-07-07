@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Let's Go! | Web Development</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="icon" type="image/x-icon" href="../favicon/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="../favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../favicon/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../favicon/apple-touch-icon.png">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- Custom Cursor -->
+    <div class="cursor-dot" id="cursorDot"></div>
+    <div class="cursor-outline" id="cursorOutline"></div>
+
+    <!-- Page Loader -->
+    <div class="page-loader" id="pageLoader">
+        <div class="loader-content">
+            <div class="loader-spinner"></div>
+        </div>
+    </div>
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+
+    <nav class="navbar" id="navbar">
+        <div class="logo"><a href="../index.html">Laia Galvez Bach.</a></div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="../index.html#about" class="nav-link">About</a></li>
+            <li><a href="../index.html#competencies" class="nav-link">Expertise</a></li>
+            <li><a href="../index.html#projects" class="nav-link">Projects</a></li>
+            <li><a href="../index.html#contact" class="nav-link">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor" stroke-width="2" style="display:none;width:18px;height:18px;">
+                    <circle cx="12" cy="12" r="5" />
+                    <line x1="12" y1="1" x2="12" y2="3" />
+                    <line x1="12" y1="21" x2="12" y2="23" />
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+                    <line x1="1" y1="12" x2="3" y2="12" />
+                    <line x1="21" y1="12" x2="23" y2="12" />
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+                </svg>
+                <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor" stroke-width="2" style="width:18px;height:18px;">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                </svg>
+            </button>
+            <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <header class="project-hero fade-in">
+        <div class="container">
+            <h1>Let's Go!</h1>
+            <p class="subtitle">A lightweight Node.js/Express backend that uses the Google Gemini API to turn any
+                natural‑language request into a short, ordered checklist of atomic steps.</p>
+            <a href="https://github.com/laiashelley/letsgo-project" target="_blank" class="btn primary">View on
+                GitHub</a>
+        </div>
+    </header>
+
+    <section class="section fade-in">
+        <div class="container">
+            <div class="project-grid">
+                <div class="project-content">
+                    <h2>Overview</h2>
+                    <p>For neurodivergent individuals, particularly those with Attention-Deficit/Hyperactivity Disorder
+                        (ADHD), getting started on a task can trigger executive dysfunction, leading to task paralysis.
+                        Large, ambiguous goals like "Clean my messy desk" feel overwhelming. <strong>Let's Go!</strong>
+                        solves this by serving as a zero-friction cognitive offloader.</p>
+                    <p>The backend proxy intercepts requests and interfaces with the Google Gemini API to structure
+                        outputs into a predictable, flat list of atomic actions. The application was crafted from the
+                        ground up to reduce cognitive load and provide immediate, distraction-free feedback so users can
+                        focus on execution.</p>
+
+                    <h2>ADHD-Centric Design Goals</h2>
+                    <p>Unlike standard AI assistants that reply with conversational filler, markdown formatting, or
+                        deeply nested JSON structures, Let's Go! enforces strict formatting rules to cater to specific
+                        usability needs:</p>
+                    <ul
+                        style="margin-bottom: 2rem; padding-left: 1.5rem; font-size: 1.1rem; color: var(--text-color); line-height: 1.8;">
+                        <li><strong>Minimal Cognitive Load:</strong> The output is restricted to a simple, flat array of
+                            plain-text steps. No markdown, no conversational preambles, and no complex metadata.</li>
+                        <li><strong>Predictable Structure:</strong> By returning a standardized JSON schema
+                            (<code>{ "steps": [...] }</code>), the service easily integrates with external assistive
+                            technologies such as screen readers, voice assistants, and custom habit-trackers.</li>
+                        <li><strong>Immediate Feedback:</strong> The breakdown processes immediately, bypassing
+                            long-running streaming or thinking animations that can induce impatience or anxiety.</li>
+                        <li><strong>Simple Integration:</strong> Functions without complex authentication flows on the
+                            client side, allowing users to plug the service into the personal systems they already rely
+                            on.</li>
+                        <li><strong>Scalable Granularity:</strong> The AI model is constrained to output exactly 5–7
+                            steps—a range proven to be manageable without causing additional overwhelm.</li>
+                        <li><strong>Clear Uptime Validation:</strong> A lightweight health check endpoint
+                            (<code>GET /health</code>) allows quick validation that the service is active, ensuring a
+                            reliable "always-on" routine.</li>
+                    </ul>
+
+                    <h2>Process</h2>
+                    <p>Building the microservice required establishing prompt-level guardrails. Early iterations using
+                        raw API calls returned rich markdown formatting, nested lists, and extra conversational text.
+                        This formatting introduced too much cognitive noise for neurodivergent users and made
+                        programmatically rendering the data complex.</p>
+                    <p>The solution was using Google Gemini's system instructions and structured schema parameters to
+                        enforce a rigid response format. Setting the model to restrict its output to a flat JSON list of
+                        plain strings successfully eliminated the noise. We then built the lightweight Express.js server
+                        to validate inputs, safely inject the API credentials from environment variables
+                        (<code>.env</code>), and serve the endpoints.</p>
+                    <p>For local development, Nodemon was configured for rapid hot-reloads, and standard configuration
+                        files were separated to ensure the API key is kept secure while keeping client integration
+                        entirely library-free via standard HTTP requests.</p>
+                </div>
+                <div class="project-sidebar">
+                    <div class="sidebar-block">
+                        <h3>Technologies</h3>
+                        <ul class="tech-list">
+                            <li><strong>Node.js (v20+)</strong> Modern backend execution runtime</li>
+                            <li><strong>Express.js</strong> Microservices routing framework</li>
+                            <li><strong>Google Gemini API</strong> Natural language task decomposition model</li>
+                            <li><strong>dotenv</strong> Environment-driven configuration manager</li>
+                            <li><strong>nodemon</strong> Fast hot-reloads during development</li>
+                            <li><strong>npm</strong> Package dependency manager</li>
+                        </ul>
+                    </div>
+                    <div class="sidebar-block">
+                        <h3>What's Inside</h3>
+                        <ul class="feature-list">
+                            <li><strong>Task Decomposition</strong> POST endpoint returning simple sequential steps.
+                            </li>
+                            <li><strong>Predictable JSON Shape</strong> Flat structure optimized for assistive tools.
+                            </li>
+                            <li><strong>Prompt Guardrails</strong> Prevents model conversational fillers and markdown
+                                noise.</li>
+                            <li><strong>Health Check Endpoint</strong> Simple route to confirm service connectivity.
+                            </li>
+                            <li><strong>Zero-Dependency Client</strong> Runs with standard HTTP/curl requests.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <h2 style="margin-top: 5rem; margin-bottom: 2rem;">Interfaces & Documentation</h2>
+            <div class="gallery-grid">
+                <!-- Placeholders for the images you attach. Ensure you save your images with these names in the same folder as this HTML file. -->
+                <img src="../images/lets-go-screenshot-1.png" alt="Express backend server logging and node console"
+                    class="gallery-img">
+                <img src="../images/lets-go-screenshot-2.png"
+                    alt="Task breakdown API response structure in Insomnia/Postman" class="gallery-img">
+                <img src="../images/lets-go-screenshot-3.png"
+                    alt="Google Gemini API system instructions and prompt configuration details" class="gallery-img">
+                <img src="../images/lets-go-screenshot-4.png"
+                    alt="ADHD-friendly checklist output rendered in a client application" class="gallery-img">
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content"
+            style="max-width: 1140px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center;">
+            <p>&copy; 2026 Laia Galvez. Built with a focus on human-centric design.</p>
+            <button class="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top"
+                style="background:none;border:none;color:var(--text-secondary);cursor:pointer;display:flex;align-items:center;gap:0.4rem;font-family:var(--font-body);font-size:0.9rem;font-weight:500;">
+                Back to top
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" style="width:16px;height:16px;">
+                    <line x1="12" y1="19" x2="12" y2="5" />
+                    <polyline points="5 12 12 5 19 12" />
+                </svg>
+            </button>
+        </div>
+    </footer>
+
+    <script src="../script.js"></script>
+
+</body>
+
+</html>

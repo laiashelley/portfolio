@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neurocognitive Research | Laia Galvez</title>
+    <meta name="description"
+        content="Master's thesis investigating how prolonged auditory pre-exposure modulates the salience of unique acoustic features during discrimination tasks.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="icon" type="image/x-icon" href="../favicon/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="../favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../favicon/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../favicon/apple-touch-icon.png">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- Custom Cursor -->
+    <div class="cursor-dot" id="cursorDot"></div>
+    <div class="cursor-outline" id="cursorOutline"></div>
+
+    <!-- Page Loader -->
+    <div class="page-loader" id="pageLoader">
+        <div class="loader-content">
+            <div class="loader-spinner"></div>
+        </div>
+    </div>
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+
+    <nav class="navbar" id="navbar">
+        <div class="logo"><a href="../index.html">Laia Galvez Bach.</a></div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="../index.html#about" class="nav-link">About</a></li>
+            <li><a href="../index.html#competencies" class="nav-link">Expertise</a></li>
+            <li><a href="../index.html#projects" class="nav-link">Projects</a></li>
+            <li><a href="../index.html#contact" class="nav-link">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="display:none;width:18px;height:18px;">
+                    <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                </svg>
+                <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width:18px;height:18px;">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                </svg>
+            </button>
+            <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <header class="project-hero fade-in">
+        <div class="container">
+            <h1>Neurocognitive Research</h1>
+            <p class="subtitle">How prolonged auditory exposure reshapes the brain's ability to distinguish between
+                complex sounds. Master's Thesis in Neuroscience, 2021.</p>
+        </div>
+    </header>
+
+    <section class="section fade-in">
+        <div class="container">
+            <div class="project-grid">
+                <div class="project-content">
+
+                    <h2>The Question</h2>
+                    <p>When we hear the same sounds repeatedly, our brains don't just tune out. They reorganize. This
+                        study investigates perceptual learning in the auditory domain: specifically, how the structure
+                        of prior sound exposure changes our capacity to discriminate between similar stimuli later on.
+                    </p>
+                    <p>The central variable is <em>salience</em>, meaning how perceptually prominent a unique acoustic
+                        feature becomes after different types of pre-exposure. If two compound sounds share a common
+                        element (both contain component X), does interleaving them help the brain isolate and downweight
+                        that shared element, making the unique features stand out more clearly?</p>
+
+                    <h2>Design and Procedure</h2>
+
+                    <h3 style="margin-top: 2rem; margin-bottom: 0.5rem; color: var(--primary-color);">Pre-exposure
+                        Phase</h3>
+                    <p>Participants were pre-exposed to three compound acoustic stimuli. Two of them (XA and XB) shared
+                        a common component and were presented in an intermixed fashion, alternating throughout the
+                        session. The third stimulus (YC) was presented in isolated blocks. This intermixed vs. blocked
+                        structure is the core experimental manipulation.</p>
+
+                    <h3 style="margin-top: 2rem; margin-bottom: 0.5rem; color: var(--primary-color);">Discrimination
+                        Learning</h3>
+                    <p>After pre-exposure, participants learned to categorize two new sounds as belonging to fictional
+                        musical composers. This gave us a stable baseline for how well they could handle an auditory
+                        classification task before any interference was introduced.</p>
+
+                    <h3 style="margin-top: 2rem; margin-bottom: 0.5rem; color: var(--primary-color);">Experiment 1:
+                        Sequential Interference</h3>
+                    <p>The unique pre-exposed components (A and C) were reintroduced one at a time, interleaved into
+                        the classification task. We measured how much each component disrupted performance. If A (from
+                        the intermixed condition) caused less interference than C (from the blocked condition), that
+                        would indicate its salience had been reduced by the exposure structure.</p>
+
+                    <h3 style="margin-top: 2rem; margin-bottom: 0.5rem; color: var(--primary-color);">Experiment 2:
+                        Simultaneous Interference</h3>
+                    <p>A second experiment mirrored the same design but changed the interference delivery. Instead of
+                        sequential presentation, A and C were overlaid simultaneously alongside the classification
+                        stimuli. This tested whether the salience modulation observed in Experiment 1 held up under
+                        increased perceptual load.</p>
+
+                    <h2>Key Findings</h2>
+                    <p>The results supported the hypothesis. The intermixed pre-exposure structure led to lower salience
+                        for the unique element A compared to C, which came from blocked pre-exposure. In practice, A
+                        produced less cognitive interference during the classification task.</p>
+                    <p>This demonstrates that the brain actively recalibrates how much attention it allocates to sounds
+                        based on their exposure history. It aligns with contemporary elemental models of perceptual
+                        learning, which propose that intermixed exposure forces the formation of more distinct, separated
+                        stimulus representations, reducing the perceived importance of features that appear repeatedly
+                        across different contexts.</p>
+
+                    <h2>Broader Context</h2>
+                    <p>Classical animal conditioning studies demonstrated the intermixed vs. blocked advantage decades
+                        ago using taste aversion and maze learning paradigms. This research extends those principles to
+                        human auditory cognition, and to a more complex discrimination scenario where participants are
+                        not explicitly told which sounds they should be attending to.</p>
+
+                </div>
+                <div class="project-sidebar">
+                    <div class="sidebar-block">
+                        <h3>Study Details</h3>
+                        <ul class="tech-list">
+                            <li><strong>Type</strong>Master's Thesis</li>
+                            <li><strong>Field</strong>Neuroscience / Cognitive Psychology</li>
+                            <li><strong>Year</strong>2021</li>
+                            <li><strong>Participants</strong>Human adults</li>
+                        </ul>
+                    </div>
+                    <div class="sidebar-block">
+                        <h3>Methods</h3>
+                        <ul class="feature-list">
+                            <li>Intermixed vs. blocked pre-exposure</li>
+                            <li>Auditory compound stimuli</li>
+                            <li>Discrimination learning task</li>
+                            <li>Sequential interference testing</li>
+                            <li>Simultaneous interference testing</li>
+                            <li>Error rate statistical analysis</li>
+                        </ul>
+                    </div>
+                    <div class="sidebar-block">
+                        <h3>Core Concepts</h3>
+                        <ul class="feature-list">
+                            <li>Perceptual learning</li>
+                            <li>Salience modulation</li>
+                            <li>Elemental representations</li>
+                            <li>Cognitive interference</li>
+                            <li>Auditory discrimination</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content" style="max-width: 1140px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center;">
+            <p>&copy; 2026 Laia Galvez. Built with a focus on human-centric design.</p>
+            <button class="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top" style="background:none;border:none;color:var(--text-secondary);cursor:pointer;display:flex;align-items:center;gap:0.4rem;font-family:var(--font-body);font-size:0.9rem;font-weight:500;">
+                Back to top
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+            </button>
+        </div>
+    </footer>
+
+    <script src="../script.js"></script>
+
+</body>
+
+</html>
+
+
+

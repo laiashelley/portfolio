@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Innovation & AI Integration Projects</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="icon" type="image/x-icon" href="../favicon/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="../favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../favicon/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../favicon/apple-touch-icon.png">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        /* ── Accordion / Expandable Cards ── */
+        .accordion-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin-top: 2.5rem;
+        }
+
+        details.accordion-item {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            border: 1px solid var(--border-color);
+            border-top: 3px solid var(--accent-color);
+            transition: box-shadow 0.3s ease, border-color 0.3s ease, border-top-color 0.3s ease;
+            overflow: hidden;
+        }
+
+        details.accordion-item:hover {
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+            border-color: var(--highlight-color);
+            border-top-color: var(--highlight-color);
+        }
+
+        details.accordion-item[open] {
+            border-color: var(--accent-color);
+            border-top-color: var(--highlight-color);
+            box-shadow: 0 4px 20px rgba(74, 83, 63, 0.1);
+        }
+
+        /* Hide the native browser disclosure triangle */
+        details.accordion-item>summary {
+            list-style: none;
+        }
+
+        details.accordion-item>summary::-webkit-details-marker {
+            display: none;
+        }
+
+        summary.accordion-summary {
+            cursor: pointer;
+            padding: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1.5rem;
+            user-select: none;
+        }
+
+        .accordion-summary-text {
+            flex: 1;
+        }
+
+        summary.accordion-summary h3 {
+            margin-bottom: 0.4rem;
+            color: var(--primary-color);
+            font-size: 1.4rem;
+            transition: color 0.3s ease;
+        }
+
+        details.accordion-item:hover summary.accordion-summary h3,
+        details.accordion-item[open] summary.accordion-summary h3 {
+            color: var(--highlight-color);
+        }
+
+        summary.accordion-summary p {
+            color: var(--text-color);
+            font-size: 1.05rem;
+            margin: 0;
+        }
+
+        /* Chevron icon */
+        .accordion-chevron {
+            width: 1.5rem;
+            height: 1.5rem;
+            flex-shrink: 0;
+            margin-top: 0.35rem;
+            color: var(--accent-color);
+            transition: transform 0.3s ease, color 0.3s ease;
+        }
+
+        details.accordion-item[open] .accordion-chevron {
+            transform: rotate(180deg);
+            color: var(--highlight-color);
+        }
+
+        /* Expanded content */
+        .accordion-body {
+            padding: 0 2rem 2rem 2rem;
+            border-top: 1px solid var(--border-color);
+            padding-top: 1.5rem;
+        }
+
+        .accordion-body p {
+            font-size: 1rem;
+            color: var(--text-color);
+            line-height: 1.8;
+            margin-bottom: 1rem;
+            text-align: justify;
+        }
+
+        .accordion-body p:last-child {
+            margin-bottom: 0;
+        }
+
+        .tag-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1.25rem;
+        }
+
+        .tag {
+            background: rgba(74, 83, 63, 0.08);
+            color: var(--accent-color);
+            font-size: 0.8rem;
+            font-weight: 600;
+            font-family: var(--font-heading);
+            padding: 0.3rem 0.75rem;
+            border-radius: 999px;
+            border: 1px solid rgba(74, 83, 63, 0.2);
+            letter-spacing: 0.03em;
+        }
+
+        /* Page header */
+        .page-header {
+            padding-top: 10rem;
+            padding-bottom: 1rem;
+        }
+
+        .page-header h1 {
+            font-size: 2.8rem;
+            letter-spacing: -0.5px;
+        }
+
+        .page-header .subtitle {
+            margin-top: 0.75rem;
+            font-size: 1.15rem;
+            color: var(--accent-color);
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            text-decoration: none;
+            color: var(--accent-color);
+            font-weight: 500;
+            font-size: 0.95rem;
+            margin-bottom: 2.5rem;
+            transition: color 0.2s ease, gap 0.2s ease;
+        }
+
+        .back-link:hover {
+            color: var(--primary-color);
+            gap: 0.6rem;
+        }
+    
+        .tag { transition: all var(--transition-base); }
+        details.accordion-item:hover .tag, .tag:hover {
+            background: var(--glow-color);
+            border-color: var(--accent-primary);
+            color: var(--accent-primary);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- Custom Cursor -->
+    <div class="cursor-dot" id="cursorDot"></div>
+    <div class="cursor-outline" id="cursorOutline"></div>
+
+    <!-- Page Loader -->
+    <div class="page-loader" id="pageLoader">
+        <div class="loader-content">
+            <div class="loader-spinner"></div>
+        </div>
+    </div>
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+
+    <nav class="navbar" id="navbar">
+        <div class="logo"><a href="../index.html">Laia Galvez Bach.</a></div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="../index.html#about" class="nav-link">About</a></li>
+            <li><a href="../index.html#competencies" class="nav-link">Expertise</a></li>
+            <li><a href="../index.html#projects" class="nav-link">Projects</a></li>
+            <li><a href="../index.html#contact" class="nav-link">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="display:none;width:18px;height:18px;">
+                    <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                </svg>
+                <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width:18px;height:18px;">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                </svg>
+            </button>
+            <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <section class="section page-header">
+        <div class="container">
+            <a href="../index.html#projects" class="back-link">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                    <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+                Back to Projects
+            </a>
+            <h1>Innovation &amp; AI Integration Projects</h1>
+            <p class="subtitle">Enterprise-level R&amp;D initiatives at the intersection of AI, robotics, and
+                human-centred design.</p>
+
+            <div class="accordion-list">
+
+                <!-- 1. VR Training -->
+                <details class="accordion-item" id="vr-training">
+                    <summary class="accordion-summary">
+                        <div class="accordion-summary-text">
+                            <h3>VR Training for Cabin Crew &amp; Pilots</h3>
+                            <p>Implementing immersive virtual reality experiences to train airline personnel on real
+                                operational procedures.</p>
+                        </div>
+                        <svg class="accordion-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                            stroke-linejoin="round">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </summary>
+                    <div class="accordion-body">
+                        <p>This initiative involved configuring and deploying Meta Quest 2 and 3S headsets for use in
+                            airline training classrooms. A key part of the role was creating detailed configuration
+                            guides and onboarding instructors (cabin crew and pilots) on how to operate the headsets
+                            effectively.</p>
+                        <p>The VR experiences themselves are externally developed, but I was present throughout the full
+                            design process, contributing to the definition of procedures and ensuring the content met
+                            operational standards. I worked hands-on across four experiences: pre-flight safety check,
+                            sliding doors procedure, aircraft familiarization, and walkaround.</p>
+                        <p>The result: these VR experiences are now actively used in real training classrooms, replacing
+                            or complementing traditional instruction for safety-critical procedures.</p>
+                        <div class="tag-list">
+                            <span class="tag">Meta Quest 2 &amp; 3S</span>
+                            <span class="tag">VR Training</span>
+                            <span class="tag">Instructional Design</span>
+                            <span class="tag">Airline Operations</span>
+                        </div>
+                    </div>
+                </details>
+
+                <!-- 2. AI Scouting Agent -->
+                <details class="accordion-item" id="ai-scouting">
+                    <summary class="accordion-summary">
+                        <div class="accordion-summary-text">
+                            <h3>AI Scouting Agent System</h3>
+                            <p>An autonomous multi-agent pipeline that monitors tech newsletters, detects start-ups, and
+                                routes opportunities to the right business domain.</p>
+                        </div>
+                        <svg class="accordion-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                            stroke-linejoin="round">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </summary>
+                    <div class="accordion-body">
+                        <p>Built with Python using Microsoft's Agents Framework, this system automates the entire
+                            technology scouting pipeline. The orchestrator agent monitors inbound email, identifies tech
+                            newsletters, and passes them to specialised sub-agents.</p>
+                        <p>Those sub-agents extract start-up mentions, scrape the relevant URLs for context, and
+                            automatically create Jira stories, so that human tech scouts can review and triage each
+                            lead efficiently. Approved opportunities are then forwarded to the Head of Product Owner for
+                            the relevant business domain.</p>
+                        <p>Azure handles both cloud storage and credential management, keeping the system secure and
+                            enterprise-ready.</p>
+                        <div class="tag-list">
+                            <span class="tag">Python</span>
+                            <span class="tag">Microsoft Agents Framework</span>
+                            <span class="tag">Azure</span>
+                            <span class="tag">Jira API</span>
+                            <span class="tag">Web Scraping</span>
+                            <span class="tag">Multi-Agent Systems</span>
+                        </div>
+                    </div>
+                </details>
+
+                <!-- 3. MCP Travel GPT -->
+                <details class="accordion-item" id="mcp-travel">
+                    <summary class="accordion-summary">
+                        <div class="accordion-summary-text">
+                            <h3>MCP-Powered Travel Inspiration GPT</h3>
+                            <p>Tested and shipped an AI chat experience where users can discover and book flights
+                                through a conversational interface.</p>
+                        </div>
+                        <svg class="accordion-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                            stroke-linejoin="round">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </summary>
+                    <div class="accordion-body">
+                        <p>When the Model Context Protocol (MCP) ecosystem emerged, we ran a focused experiment to
+                            validate its real business value. The project combined publicly available MCPs with a custom
+                            booking flow to create a travel inspiration assistant.</p>
+                        <p>The prototype allowed users to describe where they wanted to go, get AI-generated travel
+                            inspiration, and complete a flight booking, entirely within a chat interface. The
+                            experiment was successful enough to reach production: a GPT-based inspirational travel
+                            assistant was deployed that lets users find and purchase flights directly through
+                            conversation.</p>
+                        <div class="tag-list">
+                            <span class="tag">MCP</span>
+                            <span class="tag">GPT</span>
+                            <span class="tag">Conversational AI</span>
+                            <span class="tag">Booking Flow</span>
+                            <span class="tag">Production Deployment</span>
+                        </div>
+                    </div>
+                </details>
+
+                <!-- 4. Tiago Robot -->
+                <details class="accordion-item" id="tiago-robot">
+                    <summary class="accordion-summary">
+                        <div class="accordion-summary-text">
+                            <h3>R&amp;D: Tiago Robot</h3>
+                            <p>Developing autonomous behaviours and interactive demos for a social robot, from ROS
+                                scripting to enterprise FAQ assistance.</p>
+                        </div>
+                        <svg class="accordion-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                            stroke-linejoin="round">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </summary>
+                    <div class="accordion-body">
+                        <p>Working with a PAL Robotics Tiago platform, the team built a suite of interactive demos to
+                            showcase enterprise robotics potential: autonomous navigation from point A to B, luggage
+                            handling, selfie-taking, office walk-throughs, and answering company FAQs through natural
+                            language.</p>
+                        <p>The current focus is migrating the codebase from ROS 1 to ROS 2, which involves deep
+                            formation work to understand the new architecture and rebuild existing scripts with improved
+                            modularity and reliability. The longer-term goal is to deliver a richer, more robust user
+                            experience with the robot.</p>
+                        <div class="tag-list">
+                            <span class="tag">ROS</span>
+                            <span class="tag">ROS 2</span>
+                            <span class="tag">Python</span>
+                            <span class="tag">Autonomous Navigation</span>
+                            <span class="tag">Tiago Robot</span>
+                            <span class="tag">Docker</span>
+                        </div>
+                    </div>
+                </details>
+
+                <!-- 5. PDF Comparison Tool -->
+                <details class="accordion-item" id="pdf-comparison">
+                    <summary class="accordion-summary">
+                        <div class="accordion-summary-text">
+                            <h3>Automated PDF Comparison for Operations</h3>
+                            <p>A project management and automation solution that detects changes between complex
+                                operational documents, such as the Minimum Equipment List.</p>
+                        </div>
+                        <svg class="accordion-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                            stroke-linejoin="round">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </summary>
+                    <div class="accordion-body">
+                        <p>Operational teams deal with extremely long, frequently updated documents, most critically
+                            the MEL (Minimum Equipment List) and cartography PDFs. Comparing versions manually is
+                            error-prone and time-consuming.</p>
+                        <p>I acted as project manager for this initiative, coordinating with an external development
+                            team to build an automated comparison pipeline. The system uses Render for document
+                            processing and Power Automate to orchestrate the flow, surfacing meaningful diffs so
+                            operations staff can review only what has actually changed.</p>
+                        <div class="tag-list">
+                            <span class="tag">Power Automate</span>
+                            <span class="tag">Render</span>
+                            <span class="tag">Project Management</span>
+                            <span class="tag">Document Intelligence</span>
+                            <span class="tag">Airline Operations</span>
+                        </div>
+                    </div>
+                </details>
+
+                <!-- 6. 3D Printing -->
+                <details class="accordion-item" id="3d-printing">
+                    <summary class="accordion-summary">
+                        <div class="accordion-summary-text">
+                            <h3>3D Printing Solutions</h3>
+                            <p>Using rapid prototyping to design and produce practical tools for marketing and office
+                                operations.</p>
+                        </div>
+                        <svg class="accordion-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                            stroke-linejoin="round">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </summary>
+                    <div class="accordion-body">
+                        <p>Using a Bambu Lab 3D printer in the office, the team designs and produces custom tools and
+                            physical assets on demand. These range from marketing accessories and display fixtures to
+                            helpdesk utilities, all created in-house, fast, and at a fraction of external production
+                            cost.</p>
+                        <p>This capability demonstrates how even simple hardware tools can have a real operational
+                            impact when integrated into an innovation team's workflow.</p>
+                        <div class="tag-list">
+                            <span class="tag">Bambu Lab</span>
+                            <span class="tag">3D Printing</span>
+                            <span class="tag">Rapid Prototyping</span>
+                            <span class="tag">Hardware</span>
+                        </div>
+                    </div>
+                </details>
+
+                <!-- 7. Tech Research & Automations -->
+                <details class="accordion-item" id="tech-research">
+                    <summary class="accordion-summary">
+                        <div class="accordion-summary-text">
+                            <h3>Tech Research &amp; Workflow Automations</h3>
+                            <p>Continuous research into emerging technologies and hands-on implementation of automations
+                                to improve team efficiency.</p>
+                        </div>
+                        <svg class="accordion-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                            stroke-linejoin="round">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </summary>
+                    <div class="accordion-body">
+                        <p>Whenever a significant AI or tech development emerges, we research and test it, not just to
+                            stay current, but to actively evaluate its business fit. Topics covered include digital
+                            twins, digital identity, neuromorphic computing, and prompting guidelines, as well as the
+                            latest AI models (Mythos, Claude, GPT image generation, and more). The goal is to demystify
+                            concepts and translate them into actionable insights for the business.</p>
+                        <p>On the automation side, the team uses n8n to reduce repetitive manual work. Active
+                            automations include a workflow that generates sprint review summaries and another that
+                            recommends Jira issue descriptions as tickets are created, saving time and improving
+                            documentation quality across the team.</p>
+                        <div class="tag-list">
+                            <span class="tag">n8n</span>
+                            <span class="tag">Workflow Automation</span>
+                            <span class="tag">AI Research</span>
+                            <span class="tag">Digital Twins</span>
+                            <span class="tag">Neuromorphic Computing</span>
+                            <span class="tag">Jira</span>
+                        </div>
+                    </div>
+                </details>
+
+                <!-- 8. Events & Community -->
+                <details class="accordion-item" id="events-outreach">
+                    <summary class="accordion-summary">
+                        <div class="accordion-summary-text">
+                            <h3>Events &amp; Community Outreach</h3>
+                            <p>Representing innovation at MWC, driving STEM visibility for women in tech, and designing
+                                winning hackathon challenges.</p>
+                        </div>
+                        <svg class="accordion-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                            stroke-linejoin="round">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </summary>
+                    <div class="accordion-body">
+                        <p>Mobile World Congress (MWC): participated annually to showcase the company's innovation
+                            projects on one of the world's largest tech stages, presenting work directly to industry
+                            peers and partners.</p>
+                        <p>STEM Events: took part in initiatives aimed at promoting women in technology, contributing
+                            to visibility, representation, and encouraging the next generation of female engineers.</p>
+                        <p>Tech Hackathons: co-organised a blockchain and Web3 hackathon, designing the technical
+                            challenges that participants could choose from. The challenges I contributed won the
+                            hackathon, placing #1 and #2 overall.</p>
+                        <div class="tag-list">
+                            <span class="tag">MWC</span>
+                            <span class="tag">STEM</span>
+                            <span class="tag">Hackathon</span>
+                            <span class="tag">Blockchain</span>
+                            <span class="tag">Web3</span>
+                            <span class="tag">Community</span>
+                        </div>
+                    </div>
+                </details>
+
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content" style="max-width: 1140px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center;">
+            <p>&copy; 2026 Laia Galvez. Built with a focus on human-centric design.</p>
+            <button class="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top" style="background:none;border:none;color:var(--text-secondary);cursor:pointer;display:flex;align-items:center;gap:0.4rem;font-family:var(--font-body);font-size:0.9rem;font-weight:500;">
+                Back to top
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+            </button>
+        </div>
+    </footer>
+
+    <script src="../script.js"></script>
+    <script>
+        // Close all other accordion items when one is opened
+        document.querySelectorAll('details.accordion-item').forEach(function (detail) {
+            detail.addEventListener('toggle', function () {
+                if (detail.open) {
+                    document.querySelectorAll('details.accordion-item').forEach(function (other) {
+                        if (other !== detail && other.open) {
+                            other.removeAttribute('open');
+                        }
+                    });
+                }
+            });
+        });
+    </script>
+
+</body>
+
+</html>
+
+
+

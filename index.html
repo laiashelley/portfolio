@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Laia Galvez — Multidisciplinary AI and Robotics Innovation Engineer with a neuroscience background. Building intelligent, human-centric technology at the intersection of AI, robotics, and design.">
+    <title>Laia Galvez | AI & Robotics Innovation Engineer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="icon" type="image/x-icon" href="favicon/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- Custom Cursor -->
+    <div class="cursor-dot" id="cursorDot"></div>
+    <div class="cursor-outline" id="cursorOutline"></div>
+
+    <!-- Page Loader -->
+    <div class="page-loader" id="pageLoader">
+        <div class="loader-content">
+            <div class="loader-spinner"></div>
+        </div>
+    </div>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="logo"><a href="#">Laia Galvez Bach.</a></div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#about" class="nav-link">About</a></li>
+            <li><a href="#competencies" class="nav-link">Expertise</a></li>
+            <li><a href="#projects" class="nav-link">Projects</a></li>
+            <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                <!-- Sun icon (shown in dark mode) -->
+                <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="5" />
+                    <line x1="12" y1="1" x2="12" y2="3" />
+                    <line x1="12" y1="21" x2="12" y2="23" />
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+                    <line x1="1" y1="12" x2="3" y2="12" />
+                    <line x1="21" y1="12" x2="23" y2="12" />
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+                </svg>
+                <!-- Moon icon (shown in light mode) -->
+                <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor" stroke-width="2">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                </svg>
+            </button>
+            <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ═══════════════ HERO ═══════════════ -->
+    <header class="hero section" id="hero">
+        <canvas class="hero-canvas" id="heroCanvas"></canvas>
+        <div class="hero-content">
+            <div class="hero-tag fade-up delay-1">AI & Robotics Innovation Engineer</div>
+            <h1 class="fade-up delay-2">Engineering the Future of <span class="highlight">Human-Centric</span>
+                Technology</h1>
+            <p class="subtitle fade-up delay-3"><span class="typing-text" id="typingText"></span></p>
+            <div class="hero-buttons fade-up delay-4">
+                <a href="#projects" class="btn primary">View My Work</a>
+                <a href="cv.pdf" class="btn secondary" target="_blank">Download CV</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ═══════════════ ABOUT ═══════════════ -->
+    <section id="about" class="about section">
+        <div class="container">
+            <div class="section-header fade-up">
+                <h2>About Me</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="about-grid">
+                <div class="about-text fade-up">
+                    <p>My path into tech wasn't a traditional one. Before writing any code, I worked as a Speech and
+                        Language Therapist and a Neuroscience researcher. Spending years studying human cognition gave me
+                        a unique perspective on how people interact with the world. Wanting to build tools with a broader
+                        impact, I decided to shift into technology, diving into Full-Stack Development, UX Design, and AI
+                        Engineering. Today, that background in science and human behavior heavily informs how I solve
+                        technical problems.</p>
+                    <p>Right now, I'm working as an AI & Robotics Innovation Engineer at Vueling Airlines. My day-to-day
+                        involves researching new AI agent frameworks, improving VR training for flight crews, and writing
+                        code for autonomous robots using ROS. Whether I'm building web apps, prototyping hardware, or
+                        working with enterprise data, my goal is always the same: making sure that complex technology
+                        actually works well for the people using it.</p>
+                </div>
+                <div class="about-sidebar fade-up">
+                    <!-- Timeline -->
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-year">Now</div>
+                            <div class="timeline-title">AI & Robotics Engineer</div>
+                            <div class="timeline-desc">Vueling Airlines</div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-year">Transition</div>
+                            <div class="timeline-title">Full-Stack & UX</div>
+                            <div class="timeline-desc">Development & Design</div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-year">Foundation</div>
+                            <div class="timeline-title">Neuroscience Researcher</div>
+                            <div class="timeline-desc">MSc Neuroscience</div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-year">Origin</div>
+                            <div class="timeline-title">Speech & Language Therapy</div>
+                            <div class="timeline-desc">Clinical Practice</div>
+                        </div>
+                    </div>
+                    <!-- Stats -->
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <span class="stat-value">MSc</span>
+                            <span class="stat-label">Neuroscience</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value">5+</span>
+                            <span class="stat-label">Years in Tech</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value">AI/ML</span>
+                            <span class="stat-label">Specialization</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value">ROS</span>
+                            <span class="stat-label">Robotics</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════ COMPETENCIES ═══════════════ -->
+    <section id="competencies" class="competencies section">
+        <div class="container">
+            <div class="section-header fade-up">
+                <h2>Core Competencies</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="competency-grid">
+                <!-- AI -->
+                <div class="competency-card fade-up stagger-1">
+                    <svg class="competency-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M24 4C13 4 4 13 4 24s9 20 20 20 20-9 20-20S35 4 24 4z" />
+                        <path d="M24 14c-3 0-6 2-6 6 0 3 2 5 4 6v4h4v-4c2-1 4-3 4-6 0-4-3-6-6-6z" />
+                        <circle cx="24" cy="34" r="2" />
+                        <path d="M14 18c-2 1-3 3-3 6" />
+                        <path d="M34 18c2 1 3 3 3 6" />
+                        <path d="M18 8l2 4" />
+                        <path d="M30 8l-2 4" />
+                    </svg>
+                    <h3>Artificial Intelligence</h3>
+                    <p><strong>AI Agent Frameworks:</strong> Developing autonomous agents in Python using MCP, OpenClaw,
+                        Hermes, and LLM APIs (OpenAI, Claude, Gemini, Perplexity).</p>
+                    <p><strong>Prototyping:</strong> Researching and experimenting with machine learning models for
+                        seamless business integration.</p>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">LLM APIs</span>
+                        <span class="skill-tag">MCP</span>
+                        <span class="skill-tag">Multi-Agent</span>
+                        <span class="skill-tag">ML</span>
+                    </div>
+                </div>
+                <!-- Robotics -->
+                <div class="competency-card fade-up stagger-2">
+                    <svg class="competency-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="12" y="16" width="24" height="20" rx="3" />
+                        <circle cx="20" cy="26" r="3" />
+                        <circle cx="28" cy="26" r="3" />
+                        <path d="M20 32h8" />
+                        <path d="M24 8v8" />
+                        <circle cx="24" cy="6" r="2" />
+                        <path d="M8 22h4" />
+                        <path d="M36 22h4" />
+                        <path d="M16 36v4" />
+                        <path d="M32 36v4" />
+                    </svg>
+                    <h3>Robotics & Hardware</h3>
+                    <p><strong>Autonomous Systems:</strong> Designing and integrating software for robotic platforms
+                        using ROS, Python, and Docker.</p>
+                    <p><strong>Innovation:</strong> Driving hardware development and rapid prototyping with 3D printing
+                        technologies (Bambu Lab).</p>
+                    <div class="skill-tags">
+                        <span class="skill-tag">ROS</span>
+                        <span class="skill-tag">ROS 2</span>
+                        <span class="skill-tag">Docker</span>
+                        <span class="skill-tag">3D Printing</span>
+                        <span class="skill-tag">Tiago</span>
+                    </div>
+                </div>
+                <!-- Full-Stack -->
+                <div class="competency-card fade-up stagger-3">
+                    <svg class="competency-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="16 12 6 24 16 36" />
+                        <polyline points="32 12 42 24 32 36" />
+                        <line x1="28" y1="8" x2="20" y2="40" />
+                    </svg>
+                    <h3>Full-Stack Development</h3>
+                    <p><strong>Front-End:</strong> Building responsive, accessible web interfaces utilizing HTML, CSS,
+                        modern JavaScript and web technologies.</p>
+                    <p><strong>Back-End:</strong> Architecting robust APIs and database solutions using Java, Spring
+                        framework, and SQL.</p>
+                    <div class="skill-tags">
+                        <span class="skill-tag">JavaScript</span>
+                        <span class="skill-tag">HTML/CSS</span>
+                        <span class="skill-tag">Java</span>
+                        <span class="skill-tag">Spring</span>
+                        <span class="skill-tag">SQL</span>
+                    </div>
+                </div>
+                <!-- UX -->
+                <div class="competency-card fade-up stagger-4">
+                    <svg class="competency-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="24" cy="14" r="8" />
+                        <path d="M8 40c0-8 7-14 16-14s16 6 16 14" />
+                        <path d="M30 12c2 2 2 6 0 8" />
+                        <path d="M34 8c4 4 4 12 0 16" />
+                    </svg>
+                    <h3>UX Research & Design</h3>
+                    <p><strong>Methodology:</strong> Executing complete UX workflows including persona creation, journey
+                        mapping, and usability testing.</p>
+                    <p><strong>Tools:</strong> Proficient in Figma, Dovetail, Maze, and Miro for high-fidelity
+                        prototyping and data analysis.</p>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Figma</span>
+                        <span class="skill-tag">Dovetail</span>
+                        <span class="skill-tag">Maze</span>
+                        <span class="skill-tag">Miro</span>
+                        <span class="skill-tag">Usability</span>
+                    </div>
+                </div>
+                <!-- Scientific Methodology -->
+                <div class="competency-card fade-up stagger-5">
+                    <svg class="competency-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 4v14l-8 14c-1 2 0 4 2 5h24c2-1 3-3 2-5l-8-14V4" />
+                        <line x1="16" y1="4" x2="32" y2="4" />
+                        <circle cx="22" cy="32" r="2" />
+                        <circle cx="28" cy="28" r="1.5" />
+                        <circle cx="24" cy="36" r="1" />
+                    </svg>
+                    <h3>Scientific Methodology</h3>
+                    <p><strong>Analytical Approach:</strong> Leveraging a Master's degree in Neuroscience to apply strict
+                        scientific rigor to tech projects.</p>
+                    <p><strong>Research:</strong> Expert in collecting qualitative and quantitative data, and extracting
+                        actionable insights.</p>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Research Design</span>
+                        <span class="skill-tag">Data Analysis</span>
+                        <span class="skill-tag">Statistics</span>
+                        <span class="skill-tag">Neuroscience</span>
+                    </div>
+                </div>
+                <!-- Data Management -->
+                <div class="competency-card fade-up stagger-6">
+                    <svg class="competency-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <ellipse cx="24" cy="10" rx="14" ry="6" />
+                        <path d="M10 10v14c0 3 6 6 14 6s14-3 14-6V10" />
+                        <path d="M10 24v14c0 3 6 6 14 6s14-3 14-6V24" />
+                        <path d="M10 17c0 3 6 6 14 6s14-3 14-6" />
+                        <path d="M10 31c0 3 6 6 14 6s14-3 14-6" />
+                    </svg>
+                    <h3>Data Management</h3>
+                    <p><strong>Systems:</strong> Utilizing enterprise tools like SAP and Qlik for the manipulation and
+                        organization of operations data.</p>
+                    <p><strong>Agile Workflows:</strong> Streamlining project management and technical documentation
+                        using Jira, Notion, and Teams.</p>
+                    <div class="skill-tags">
+                        <span class="skill-tag">SAP</span>
+                        <span class="skill-tag">Qlik</span>
+                        <span class="skill-tag">Jira</span>
+                        <span class="skill-tag">Notion</span>
+                        <span class="skill-tag">Agile</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════ PROJECTS ═══════════════ -->
+    <section id="projects" class="projects section">
+        <div class="container">
+            <div class="section-header fade-up">
+                <h2>Projects & Case Studies</h2>
+                <div class="section-line"></div>
+            </div>
+
+            <!-- Featured Projects (4) -->
+            <div class="featured-projects">
+                <!-- Innovation & AI -->
+                <a href="projects/innovation-projects.html" class="project-card fade-up stagger-1">
+                    <div class="project-card-thumb-wrapper">
+                        <img src="images/innovation-featured.png" alt="Innovation & AI Integration" class="project-card-thumb">
+                    </div>
+                    <div class="project-card-body">
+                        <div class="project-card-tags">
+                            <span class="project-category-tag tag-ai">AI</span>
+                            <span class="project-category-tag">Robotics</span>
+                            <span class="project-category-tag">VR</span>
+                        </div>
+                        <h3>Innovation & AI Integration Projects</h3>
+                        <p>A collection of enterprise-level innovation initiatives including VR training, Robotics R&D,
+                            and AI agents.</p>
+                        <span class="card-arrow">View Case Study
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="5" y1="12" x2="19" y2="12" />
+                                <polyline points="12 5 19 12 12 19" />
+                            </svg>
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Neurocognitive Research -->
+                <a href="projects/perceptual-learning.html" class="project-card fade-up stagger-2">
+                    <div class="project-card-thumb-wrapper">
+                        <img src="images/neuro-featured.png" alt="Neurocognitive Research" class="project-card-thumb">
+                    </div>
+                    <div class="project-card-body">
+                        <div class="project-card-tags">
+                            <span class="project-category-tag tag-research">Research</span>
+                            <span class="project-category-tag">Neuroscience</span>
+                        </div>
+                        <h3>Neurocognitive Research</h3>
+                        <p>Neuroscience research project investigating human cognitive learning processes and perceptual
+                            adaptation.</p>
+                        <span class="card-arrow">View Case Study
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="5" y1="12" x2="19" y2="12" />
+                                <polyline points="12 5 19 12 12 19" />
+                            </svg>
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Arcade Run -->
+                <a href="projects/arcade-run.html" class="project-card fade-up stagger-3">
+                    <div class="project-card-thumb-wrapper">
+                        <img src="images/arcade-run-screenshot-1.png" alt="Arcade Run Game Screenshot"
+                            class="project-card-thumb">
+                    </div>
+                    <div class="project-card-body">
+                        <div class="project-card-tags">
+                            <span class="project-category-tag tag-game">Game Dev</span>
+                            <span class="project-category-tag">JavaScript</span>
+                        </div>
+                        <h3>Arcade Run Game</h3>
+                        <p>A fast-paced, interactive browser game demonstrating core front-end logic and animation
+                            techniques.</p>
+                        <span class="card-arrow">View Case Study
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="5" y1="12" x2="19" y2="12" />
+                                <polyline points="12 5 19 12 12 19" />
+                            </svg>
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Kitchen Stories -->
+                <a href="projects/kitchen-stories.html" class="project-card fade-up stagger-4">
+                    <div class="project-card-thumb-wrapper">
+                        <img src="images/kitchen-stories-screenshot-1.jpg" alt="Kitchen Stories"
+                            class="project-card-thumb">
+                    </div>
+                    <div class="project-card-body">
+                        <div class="project-card-tags">
+                            <span class="project-category-tag tag-ux">UX Design</span>
+                            <span class="project-category-tag">Research</span>
+                        </div>
+                        <h3>Kitchen Stories</h3>
+                        <p>In-depth UX research and design for a recipe and food discovery platform, focusing on user journeys and usability testing.</p>
+                        <span class="card-arrow">View Case Study
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="5" y1="12" x2="19" y2="12" />
+                                <polyline points="12 5 19 12 12 19" />
+                            </svg>
+                        </span>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Other Projects -->
+            <div class="carousel-header fade-up">
+                <h3 class="other-projects-title">More Projects</h3>
+                <div class="carousel-controls">
+                    <button class="carousel-btn prev-btn" id="carouselPrev" aria-label="Previous project">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                    </button>
+                    <button class="carousel-btn next-btn" id="carouselNext" aria-label="Next project">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                    </button>
+                </div>
+            </div>
+            <div class="carousel-wrapper">
+                <div class="project-grid-small" id="projectCarousel">
+                <a href="projects/homer-game.html" class="project-card-small fade-up stagger-1">
+                    <div class="project-card-tags">
+                        <span class="project-category-tag tag-game">Game Dev</span>
+                    </div>
+                    <h3>Homer Simpson's Donut Game</h3>
+                    <p>A fun, interactive front-end web development project built with JavaScript.</p>
+                </a>
+                <a href="projects/mandala-art.html" class="project-card-small fade-up stagger-2">
+                    <div class="project-card-tags">
+                        <span class="project-category-tag tag-creative">Creative</span>
+                        <span class="project-category-tag">Design</span>
+                    </div>
+                    <h3>Mandala Art</h3>
+                    <p>Personal creative project exploring intricate geometry, symmetry, and meditative design patterns.</p>
+                </a>
+                <a href="projects/acoustic-traits.html" class="project-card-small fade-up stagger-3">
+                    <div class="project-card-tags">
+                        <span class="project-category-tag tag-research">Research</span>
+                    </div>
+                    <h3>Acoustic Research</h3>
+                    <p>Scientific research evaluating acoustic properties and human perception.</p>
+                </a>
+                <a href="projects/neurofind.html" class="project-card-small fade-up stagger-4">
+                    <div class="project-card-tags">
+                        <span class="project-category-tag tag-ux">UX Design</span>
+                        <span class="project-category-tag tag-research">Research</span>
+                    </div>
+                    <h3>Neurofind</h3>
+                    <p>An intersection of UX research and neuroscience focusing on perceptual data.</p>
+                </a>
+                <a href="projects/portfolio-web.html" class="project-card-small fade-up stagger-5">
+                    <div class="project-card-tags">
+                        <span class="project-category-tag tag-game">Web Dev</span>
+                        <span class="project-category-tag tag-creative">Design</span>
+                    </div>
+                    <h3>Personal Portfolio</h3>
+                    <p>A fast, accessible, and highly interactive portfolio built entirely from scratch.</p>
+                </a>
+                <a href="projects/lets-go.html" class="project-card-small fade-up stagger-6">
+                    <div class="project-card-tags">
+                        <span class="project-category-tag tag-ai">AI</span>
+                        <span class="project-category-tag">Backend</span>
+                    </div>
+                    <h3>Let's Go!</h3>
+                    <p>An ADHD-friendly backend that uses the Google Gemini API to turn tasks into short, atomic checklists.</p>
+                </a>
+                <a href="projects/retro-film.html" class="project-card-small fade-up stagger-1">
+                    <div class="project-card-tags">
+                        <span class="project-category-tag tag-ai">AI</span>
+                        <span class="project-category-tag tag-game">Web Dev</span>
+                    </div>
+                    <h3>Retro Film Enthusiast</h3>
+                    <p>A full-stack Python app with an AI movie assistant, TMDB integration, and nostalgic Blockbuster vibes.</p>
+                </a>
+            </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════ CONTACT ═══════════════ -->
+    <section id="contact" class="contact section">
+        <div class="container">
+            <div class="contact-content fade-up">
+                <h2>Let's Build Something Together</h2>
+                <p>I'm always open to discussing new projects, creative ideas, or opportunities to be part of something
+                    meaningful. Feel free to reach out.</p>
+                <div class="social-links">
+                    <!-- Email -->
+                    <a href="mailto:galvezlaia19@gmail.com" class="social-link" aria-label="Email">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                            <polyline points="22,6 12,13 2,6" />
+                        </svg>
+                    </a>
+                    <!-- LinkedIn -->
+                    <a href="https://www.linkedin.com/in/laia-galvez-bach/" class="social-link" target="_blank" rel="noopener noreferrer"
+                        aria-label="LinkedIn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                            <rect x="2" y="9" width="4" height="12" />
+                            <circle cx="4" cy="4" r="2" />
+                        </svg>
+                    </a>
+                    <!-- GitHub -->
+                    <a href="https://github.com/laiashelley" class="social-link" target="_blank" rel="noopener noreferrer"
+                        aria-label="GitHub">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path
+                                d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════ FOOTER ═══════════════ -->
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2026 Laia Galvez. Built with a focus on human-centric design.</p>
+            <button class="back-to-top" id="backToTop" aria-label="Back to top">
+                Back to top
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <line x1="12" y1="19" x2="12" y2="5" />
+                    <polyline points="5 12 12 5 19 12" />
+                </svg>
+            </button>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
